@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Background: #F5F7FA -> oklch(0.968 0.006 240) */
+    --background: 0.968 0.006 240;
+    --foreground: 0.22 0.04 260;
+
+    /* Card: white -> oklch(1 0 0) */
+    --card: 1 0 0;
+    --card-foreground: 0.22 0.04 260;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.22 0.04 260;
+
+    /* Primary: navy #1E4E8C -> oklch(0.38 0.12 255) */
+    --primary: 0.38 0.12 255;
+    --primary-foreground: 1 0 0;
+
+    /* Secondary: light navy tint */
+    --secondary: 0.92 0.02 240;
+    --secondary-foreground: 0.38 0.12 255;
+
+    --muted: 0.95 0.01 240;
+    --muted-foreground: 0.55 0.03 250;
+
+    /* Accent: orange #F59E0B -> oklch(0.76 0.17 72) */
+    --accent: 0.76 0.17 72;
+    --accent-foreground: 0.18 0.04 270;
+
+    /* Destructive: red #EF4444 -> oklch(0.63 0.22 27) */
+    --destructive: 0.63 0.22 27;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.9 0.01 240;
+    --input: 0.9 0.01 240;
+    --ring: 0.38 0.12 255;
+
+    /* Charts */
+    --chart-1: 0.38 0.12 255;
+    --chart-2: 0.76 0.17 72;
+    --chart-3: 0.55 0.15 200;
+    --chart-4: 0.63 0.22 27;
+    --chart-5: 0.65 0.14 160;
+
+    /* Sidebar: navy gradient approx #0B2E6F -> #1E4E8C */
+    --sidebar: 0.3 0.13 258;
+    --sidebar-foreground: 1 0 0;
+    --sidebar-primary: 0.76 0.17 72;
+    --sidebar-primary-foreground: 0.18 0.04 270;
+    --sidebar-accent: 0.38 0.14 255;
+    --sidebar-accent-foreground: 1 0 0;
+    --sidebar-border: 0.42 0.1 255;
+    --sidebar-ring: 0.76 0.17 72;
+  }
+
+  .dark {
+    --background: 0.145 0 0;
+    --foreground: 0.985 0 0;
+    --card: 0.205 0 0;
+    --card-foreground: 0.985 0 0;
+    --popover: 0.269 0 0;
+    --popover-foreground: 0.985 0 0;
+    --primary: 0.76 0.17 72;
+    --primary-foreground: 0.18 0.04 270;
+    --secondary: 0.269 0 0;
+    --secondary-foreground: 0.985 0 0;
+    --muted: 0.269 0 0;
+    --muted-foreground: 0.708 0 0;
+    --accent: 0.76 0.17 72;
+    --accent-foreground: 0.18 0.04 270;
+    --destructive: 0.63 0.22 27;
+    --destructive-foreground: 0.985 0 0;
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.76 0.17 72;
+    --chart-1: 0.76 0.17 72;
+    --chart-2: 0.38 0.12 255;
+    --chart-3: 0.55 0.15 200;
+    --chart-4: 0.63 0.22 27;
+    --chart-5: 0.65 0.14 160;
+    --sidebar: 0.2 0.08 258;
+    --sidebar-foreground: 0.985 0 0;
+    --sidebar-primary: 0.76 0.17 72;
+    --sidebar-primary-foreground: 0.18 0.04 270;
+    --sidebar-accent: 0.28 0.1 255;
+    --sidebar-accent-foreground: 0.985 0 0;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.76 0.17 72;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Cricket app custom styles */
+.sidebar-gradient {
+  background: linear-gradient(180deg, #0b2e6f 0%, #1e4e8c 100%);
+}
+
+.topbar-gradient {
+  background: linear-gradient(90deg, #0b2e6f 0%, #1e4e8c 100%);
+}
+
+.nav-item-active {
+  background: rgba(255, 255, 255, 0.12);
+  border-left: 3px solid #f59e0b;
+}
+
+.nav-item-hover:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.kpi-card {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.live-badge {
+  background: #ef4444;
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.ball-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  border: 2px solid;
+}
